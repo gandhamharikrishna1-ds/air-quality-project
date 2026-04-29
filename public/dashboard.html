@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Air Quality Monitor</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gradient">
+    <nav class="glass-nav">
+        <div class="nav-content">
+            <h1 class="nav-title">Smart Air Quality Monitor</h1>
+            <button id="logoutBtn" class="btn btn-secondary btn-sm">Logout</button>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <!-- Input Section -->
+        <section class="glass-container panel input-panel">
+            <h2>Enter Air Quality Data</h2>
+            <form id="analyzeForm">
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="pm25">PM2.5 (µg/m³)</label>
+                        <input type="number" step="0.1" id="pm25" required placeholder="e.g. 45">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="pm10">PM10 (µg/m³)</label>
+                        <input type="number" step="0.1" id="pm10" required placeholder="e.g. 80">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="no2">NO₂ (µg/m³)</label>
+                        <input type="number" step="0.1" id="no2" required placeholder="e.g. 50">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary w-full" id="analyzeBtn">Analyze Air Quality</button>
+            </form>
+            <div id="apiError" class="error-text"></div>
+        </section>
+
+        <!-- Results Section -->
+        <div class="results-grid">
+            <section class="glass-container panel result-panel" id="resultCard" style="display: none;">
+                <h2>Analysis Result</h2>
+                <div class="risk-indicator" id="riskIndicator">
+                    <span id="riskText">Low Risk</span>
+                </div>
+                <div class="score-display">
+                    Score: <span id="scoreText">0</span>/6
+                </div>
+                <p id="recommendationText" class="recommendation-text"></p>
+            </section>
+
+            <section class="glass-container panel chart-panel" id="chartCard" style="display: none;">
+                <h2>Data Visualization</h2>
+                <div class="chart-container">
+                    <canvas id="aqiChart"></canvas>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

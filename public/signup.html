@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Smart Air Quality Monitor</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gradient flex-center">
+    <div class="glass-container auth-box">
+        <h2>Create Account</h2>
+        <p class="subtitle">Join Smart Air Quality Monitor</p>
+        
+        <form id="signupForm">
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" required placeholder="Choose a username">
+            </div>
+            
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required placeholder="Create a password">
+            </div>
+            
+            <div id="errorMessage" class="error-text"></div>
+            <div id="successMessage" class="success-text"></div>
+            
+            <button type="submit" class="btn btn-primary" id="signupBtn">Sign Up</button>
+        </form>
+        
+        <p class="footer-link">Already have an account? <a href="/login.html">Log in</a></p>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
